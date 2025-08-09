@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login / Reset Password Form</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-black flex items-center justify-center p-4">
+  <div class="relative max-w-md w-full p-1 rounded-xl bg-gradient-to-r from-blue-500 to-green-500">
+    <div class="bg-gray-800 rounded-lg px-8 py-10">
+      <!-- Logo -->
+       <div class="flex items-center justify-center mb-4">
+                <div class="w-16 h-16 bg-gray-700 rounded-full flex items-center justify-center">
+                    <!-- Placeholder Logo (SVG) -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 0C5.383 0 0 5.383 0 12s5.383 12 12 12 12-5.383 12-12S18.617 0 12 0zm1 17.93V18h-2v-.07a7.958 7.958 0 01-4.542-2.075l1.284-1.284A6.002 6.002 0 0012 16a6.002 6.002 0 004.258-1.17l1.284 1.284A7.958 7.958 0 0113 17.93zM18.434 13.497l-1.284-1.284A6.002 6.002 0 0016 12a6.002 6.002 0 00-1.17 4.258l1.284 1.284a7.958 7.958 0 002.075-4.045zM12 4a8 8 0 110 16 8 8 0 010-16z"/>
+                    </svg>
+                </div>
+            </div>
+
+      <!-- Title and Subtitle -->
+
+      <h2 id="form-title" class="text-center text-2xl font-bold text-white mb-1">Welcome</h2>
+      <p id="form-subtitle" class="text-center text-sm text-gray-400 mb-6">Enter your email to get a reset link.</p>
+
+      <!-- Tabs (hidden on reset password) -->
+      <div id="tabs" class="flex mb-6">
+        <button id="sign-in-tab" class="flex-1 py-2 text-center rounded-l-lg bg-white text-black font-semibold" onclick="showSignIn()">
+          Sign In
+        </button>
+        <button id="sign-up-tab" class="flex-1 py-2 text-center rounded-r-lg bg-gray-700 text-gray-400 font-semibold" onclick="showSignUp()">
+          Sign Up
+        </button>
+      </div>
+
+      <!-- Sign In Form -->
+      <div id="sign-in-form">
+        <div class="mb-4">
+          <label class="block text-gray-300 mb-1" for="signin-email">Email</label>
+          <input id="signin-email" type="email" placeholder="hi@example.com" class="w-full px-4 py-2 bg-gray-700 text-gray-100 placeholder-gray-500 rounded-lg border border-gray-600 focus:outline-none focus:border-blue-500">
+        </div>
+        <div class="mb-4">
+          <label class="block text-gray-300 mb-1" for="signin-password">Password</label>
+          <input id="signin-password" type="password" placeholder="Enter your password" class="w-full px-4 py-2 bg-gray-700 text-gray-100 placeholder-gray-500 rounded-lg border border-gray-600 focus:outline-none focus:border-blue-500">
+        </div>
+        <div class="flex items-center justify-between mb-6">
+          <label class="inline-flex items-center text-gray-300">
+            <input type="checkbox" class="form-checkbox h-4 w-4 text-blue-600 bg-gray-700 border-gray-600 rounded" />
+            <span class="ml-2">Remember me</span>
+          </label>
+          <button onclick="showResetPassword()" type="button" class="text-sm text-blue-400 hover:underline">Forgot password?</button>
+        </div>
+        <button class="w-full flex items-center justify-center gap-2 bg-white text-black font-semibold py-2 px-4 rounded-full mb-4 hover:bg-gray-100">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M3 8a2 2 0 00-2 2v8a2 2 0 002 2h18a2 2 0 002-2v-8a2 2 0 00-2-2H3zm18 2l-9 6-9-6" />
+          </svg>
+          Sign In
+        </button>
+      </div>
+
+      <!-- Sign Up Form -->
+      <div id="sign-up-form" class="hidden">
+        <div class="mb-4">
+          <label class="block text-gray-300 mb-1" for="signup-name">Name</label>
+          <input id="signup-name" type="text" placeholder="Your Name" class="w-full px-4 py-2 bg-gray-700 text-gray-100 placeholder-gray-500 rounded-lg border border-gray-600 focus:outline-none focus:border-blue-500" />
+        </div>
+        <div class="mb-4">
+          <label class="block text-gray-300 mb-1" for="signup-email">Email</label>
+          <input id="signup-email" type="email" placeholder="hi@example.com" class="w-full px-4 py-2 bg-gray-700 text-gray-100 placeholder-gray-500 rounded-lg border border-gray-600 focus:outline-none focus:border-blue-500" />
+        </div>
+        <div class="mb-4">
+          <label class="block text-gray-300 mb-1" for="signup-password">Password</label>
+          <input id="signup-password" type="password" placeholder="Create a password" class="w-full px-4 py-2 bg-gray-700 text-gray-100 placeholder-gray-500 rounded-lg border border-gray-600 focus:outline-none focus:border-blue-500" />
+        </div>
+        <div class="mb-4">
+          <label class="block text-gray-300 mb-1" for="signup-confirm-password">Confirm Password</label>
+          <input id="signup-confirm-password" type="password" placeholder="Confirm your password" class="w-full px-4 py-2 bg-gray-700 text-gray-100 placeholder-gray-500 rounded-lg border border-gray-600 focus:outline-none focus:border-blue-500" />
+        </div>
+        <button class="w-full bg-white text-black font-semibold py-2 px-4 rounded-full hover:bg-gray-100">
+          Sign Up
+        </button>
+      </div>
+
+      <!-- Reset Password Form -->
+      <div id="reset-password-form" class="hidden">
+        <h2 class="text-white text-center text-2xl font-bold mb-4">Reset Password</h2>
+        <p id="reset-msg" class="text-center text-gray-400 mb-6">Enter your email to receive a password reset link.</p>
+        <div class="mb-4">
+          <label class="block text-gray-300 mb-1" for="reset-email">Email</label>
+          <input id="reset-email" type="email" placeholder="hi@example.com" class="w-full px-4 py-2 bg-gray-700 text-gray-100 placeholder-gray-500 rounded-lg border border-gray-600 focus:outline-none focus:border-blue-500" />
+        </div>
+        <button onclick="sendResetLink()" class="w-full bg-white text-black font-semibold py-2 px-4 rounded-full hover:bg-gray-100 mb-4">
+          Send Reset Link
+        </button>
+        <button onclick="showSignIn()" class="w-full border border-gray-500 text-gray-400 py-2 px-4 rounded-full hover:bg-gray-700 hover:text-white">
+          Back to Sign In
+        </button>
+      </div>
+
+      <!-- Footer Text -->
+      <p class="text-xs text-gray-400 mt-6 text-center">
+        By signing in, you agree to our
+        <a href="#" class="font-bold text-white hover:underline">Privacy Policy</a>,
+        <a href="#" class="font-bold text-white hover:underline">Terms of Service</a>, and
+        <a href="#" class="font-bold text-white hover:underline">Cookie Policy</a>.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const signInTab = document.getElementById('sign-in-tab');
+    const signUpTab = document.getElementById('sign-up-tab');
+    const signInForm = document.getElementById('sign-in-form');
+    const signUpForm = document.getElementById('sign-up-form');
+    const resetForm = document.getElementById('reset-password-form');
+    const tabsContainer = document.getElementById('tabs');
+    const formTitle = document.getElementById('form-title');
+    const formSubtitle = document.getElementById('form-subtitle');
+    const resetMsg = document.getElementById('reset-msg');
+    
+    function showSignIn() {
+      // Show tabs
+      tabsContainer.classList.remove('hidden');
+      // Update tabs styles
+      signInTab.classList.add('bg-white', 'text-black');
+      signInTab.classList.remove('bg-gray-700', 'text-gray-400');
+      signUpTab.classList.remove('bg-white', 'text-black');
+      signUpTab.classList.add('bg-gray-700', 'text-gray-400');
+      // Show Sign In form, hide others
+      signInForm.classList.remove('hidden');
+      signUpForm.classList.add('hidden');
+      resetForm.classList.add('hidden');
+      // Update title & subtitle
+      formTitle.textContent = 'Welcome';
+      formSubtitle.textContent = 'Sign in to your account.';
+    }
+
+    function showSignUp() {
+      // Show tabs
+      tabsContainer.classList.remove('hidden');
+      // Update tabs styles
+      signUpTab.classList.add('bg-white', 'text-black');
+      signUpTab.classList.remove('bg-gray-700', 'text-gray-400');
+      signInTab.classList.remove('bg-white', 'text-black');
+      signInTab.classList.add('bg-gray-700', 'text-gray-400');
+      // Show Sign Up form, hide others
+      signUpForm.classList.remove('hidden');
+      signInForm.classList.add('hidden');
+      resetForm.classList.add('hidden');
+      // Update title & subtitle
+      formTitle.textContent = 'Create Account';
+      formSubtitle.textContent = 'Sign up to get started.';
+    }
+
+    function showResetPassword() {
+      // Hide tabs (only 2 tabs, no reset tab)
+      tabsContainer.classList.add('hidden');
+      // Show reset form, hide others
+      resetForm.classList.remove('hidden');
+      signInForm.classList.add('hidden');
+      signUpForm.classList.add('hidden');
+      // Update title & subtitle
+      formTitle.textContent = 'Reset Password';
+      formSubtitle.textContent = '';
+      resetMsg.textContent = 'Enter your email to receive a password reset link.';
+    }
+
+    function sendResetLink() {
+      const emailInput = document.getElementById('reset-email');
+      if (!emailInput.value) {
+        alert('Please enter your email address.');
+        return;
+      }
+      // Simulate sending link
+      resetMsg.textContent = `A reset link has been sent to ${emailInput.value}. Please check your inbox.`;
+      emailInput.value = '';
+    }
+    
+    // Initialize with Sign In form
+    showSignIn();
+  </script>
+</body>
+</html>
